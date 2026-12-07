@@ -1,0 +1,85 @@
+import { login, logout, getInfo } from '@/api/login'
+import { getToken, setToken, removeToken } from '@/utils/auth'
+import { isHttp, isEmpty } from '@/utils/validate'
+import defAva from '@/assets/images/profile.jpg'
+
+const useUserStore = defineStore('user', {
+  state: () => ({
+    token: getToken(),
+    id: '',
+    name: '',
+    avatar: '',
+    roles: [],
+    permissions: [],
+    createTime: '',
+    nickName: '',
+    phonenumber: '',
+    username: '', // 新增：存储登录用户名用于权限判断
+  }),
+  actions: {
+    // 登录
+    login(userInfo) {
+      return new Promise((resolve, reject) => {
+        login(userInfo)
+          .then((res) => {
+            setToken(res.token)
+            this.token = res.token
+            this.username = userInfo.username // 存储登录用户名
+            resolve()
+          })
+          .catch((error) => {
+            reject(error)
+          })
+      })
+    },
+    // 获取用户信息
+    getInfo() {
+      return new Promise((resolve, reject) => {
+        getInfo()
+          .then((res) => {
+            const user = res.user
+            let avatar = user.avatar || ''
+            if (!isHttp(avatar)) {
+              avatar = isEmpty(avatar) ? defAva : import.meta.env.VITE_APP_BASE_API + avatar
+            }
+            if (res.roles && res.roles.length > 0) {
+              // 验证返回的roles是否是一个非空数组
+              this.roles = res.roles
+              this.permissions = res.permissions
+            } else {
+              this.roles = ['ROLE_DEFAULT']
+            }
+            this.id = user.userId
+            this.name = user.userName
+            this.avatar = avatar
+            this.createTime = user.createTime
+            this.nickName = user.nickName
+            this.phonenumber = user.phonenumber
+            resolve(res)
+          })
+          .catch((error) => {
+            reject(error)
+          })
+      })
+    },
+    // 退出系统
+    logOut() {
+      return new Promise((resolve, reject) => {
+        logout(this.token)
+          .then(() => {
+            this.token = ''
+            this.roles = []
+            this.permissions = []
+            this.username = '' // 清除用户名
+            removeToken()
+            resolve()
+          })
+          .catch((error) => {
+            reject(error)
+          })
+      })
+    },
+  },
+})
+
+export default useUserStore
