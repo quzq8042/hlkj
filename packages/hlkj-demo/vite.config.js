@@ -40,7 +40,7 @@ export default defineConfig(({ mode, command }) => {
         plugins: [
           postCssPxToRem({
             // 自适应，px>rem转换
-            rootValue: 16, // 75表示750设计稿，37.5表示375设计稿
+            rootValue: 16, // 75表示750设计稿
             propList: ['*'], // 需要转换的属性，这里选择全部都进行转换
             selectorBlackList: [],
           }),
