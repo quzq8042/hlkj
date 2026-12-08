@@ -10,7 +10,7 @@ export const constantRoutes = [
     children: [
       {
         path: '',
-        component: () => import('@/views/home.vue'),
+        component: () => import('@/views/home/home.vue'),
         name: 'Home',
         meta: { title: '首页' },
       },
@@ -22,7 +22,7 @@ export const constantRoutes = [
     children: [
       {
         path: '',
-        component: () => import('@/views/about.vue'),
+        component: () => import('@/views/about/about.vue'),
         name: 'About',
         meta: { title: '关于企业' },
       },
@@ -34,7 +34,7 @@ export const constantRoutes = [
     children: [
       {
         path: '',
-        component: () => import('@/views/products.vue'),
+        component: () => import('@/views/products/products.vue'),
         name: 'Products',
         meta: { title: '产品中心' },
       },
@@ -46,7 +46,7 @@ export const constantRoutes = [
     children: [
       {
         path: '',
-        component: () => import('@/views/contact.vue'),
+        component: () => import('@/views/contact/contact.vue'),
         name: 'Contact',
         meta: { title: '联系我们' },
       },

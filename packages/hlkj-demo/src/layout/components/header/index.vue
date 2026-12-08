@@ -25,13 +25,20 @@ const isScrolled = ref(false)
 
 const navRoutes = computed(() => {
   return router.options.routes
-    .flatMap((route) => {
+    .map((route) => {
+      if (route.hidden) return null
       if (route.children && route.children.length > 0) {
-        return route.children.filter((child) => !child.hidden)
+        const child = route.children.find((c) => !c.hidden && c.meta && c.meta.title)
+        if (child) {
+          return { path: route.path, meta: child.meta }
+        }
       }
-      return route.hidden ? [] : [route]
+      if (route.meta && route.meta.title) {
+        return { path: route.path, meta: route.meta }
+      }
+      return null
     })
-    .filter((route) => route.meta && route.meta.title)
+    .filter(Boolean)
 })
 
 const handleLogoClick = () => {

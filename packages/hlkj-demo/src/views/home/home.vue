@@ -58,20 +58,7 @@
             <span class="section-tag left">QUALITY ASSURANCE</span>
             <h2 class="section-title left">精工细作 · 品质保障</h2>
             <p class="showcase-desc">我们拥有先进的生产设备和经验丰富的专业技术团队，从原材料的严格筛选到每一道生产工序的精细把控， 始终以精益求精的态度，致力于为客户提供精度高、透光率优、一致性好的高品质产品。</p>
-            <div class="showcase-stats">
-              <div class="show-stat">
-                <strong>10+</strong>
-                <span>行业深耕</span>
-              </div>
-              <div class="show-stat">
-                <strong>50+</strong>
-                <span>长期合作</span>
-              </div>
-              <div class="show-stat">
-                <strong>99%</strong>
-                <span>客户满意</span>
-              </div>
-            </div>
+
             <router-link to="/about" class="btn btn-primary">
               了解更多
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
@@ -81,8 +68,11 @@
             <div class="visual-card">
               <div class="visual-glow"></div>
               <div class="visual-inner">
-                <el-icon :size="80" color="rgba(255,255,255,0.3)"><Picture /></el-icon>
-                <span>产品展示图</span>
+                <el-carousel height="380px" :interval="3500" indicator-position="outside" arrow="hover">
+                  <el-carousel-item v-for="(img, idx) in productImgs" :key="idx">
+                    <img :src="img" alt="" />
+                  </el-carousel-item>
+                </el-carousel>
               </div>
             </div>
             <div class="visual-float visual-float-1">
@@ -114,7 +104,25 @@
 </template>
 
 <script setup>
-import { Medal, Tools, Clock, Connection, Picture, TrendCharts } from '@element-plus/icons-vue'
+import { computed } from 'vue'
+import { Medal, Tools, Clock, Connection, TrendCharts } from '@element-plus/icons-vue'
+
+const allImgs = import.meta.glob('../products/imgs/*.{jpg,png,JPG,PNG}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+
+const productImgs = computed(() => {
+  console.log('[ allImgs ] >', allImgs)
+  return Object.values(allImgs)
+    .map((v) => (typeof v === 'string' ? v : v.default))
+    .sort((a, b) => {
+      const na = parseInt(a.match(/\/(\d+)\./)?.[1] || '0')
+      const nb = parseInt(b.match(/\/(\d+)\./)?.[1] || '0')
+      return na - nb
+    })
+})
 
 const advantages = [
   { title: '品质卓越', desc: '严格的质量管控体系，产品稳定可靠，通过多项行业认证', icon: Medal },
@@ -584,18 +592,41 @@ const advantages = [
   .visual-inner {
     position: relative;
     z-index: 2;
-    color: rgba(255, 255, 255, 0.6);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    font-size: 15px;
-    letter-spacing: 2px;
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+
+    :deep(.el-carousel) {
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    :deep(.el-carousel__item) {
+      background: linear-gradient(135deg, #0f1f3d 0%, #1a3a6e 100%);
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+
+    :deep(.el-carousel__indicators--outside) {
+      margin-top: 4px;
+    }
+
+    :deep(.el-carousel__indicator .el-carousel__button) {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    :deep(.el-carousel__indicator.is-active .el-carousel__button) {
+      background: #e8c16d;
+    }
   }
 }
 
 .visual-float {
   position: absolute;
+  z-index: 10;
   display: flex;
   align-items: center;
   gap: 10px;

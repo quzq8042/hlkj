@@ -31,36 +31,27 @@
             </div>
           </div>
 
-          <div class="contact-form">
-            <div class="form-header">
-              <h3>在线留言</h3>
-              <p>填写以下信息，我们会尽快与您联系</p>
-            </div>
-            <el-form :model="form" class="hlkj-form" @submit.prevent>
-              <el-form-item>
-                <el-input v-model="form.name" placeholder="您的姓名" size="large" clearable />
-              </el-form-item>
-              <div class="form-row">
-                <el-form-item>
-                  <el-input v-model="form.phone" placeholder="联系电话" size="large" clearable />
-                </el-form-item>
-                <el-form-item>
-                  <el-input v-model="form.email" placeholder="电子邮箱" size="large" clearable />
-                </el-form-item>
-              </div>
-              <el-form-item>
-                <el-input v-model="form.subject" placeholder="咨询主题" size="large" clearable />
-              </el-form-item>
-              <el-form-item>
-                <el-input v-model="form.message" type="textarea" :rows="5" placeholder="请详细描述您的需求..." resize="none" />
-              </el-form-item>
-              <button type="button" class="submit-btn" @click="handleSubmit">
-                提交留言
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
+          <div class="wechat-qr-card">
+            <div class="qr-header">
+              <div class="wechat-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="#07c160">
+                  <path
+                    d="M8.691 2C4.974 2 2 4.566 2 7.736c0 1.837 1.03 3.493 2.62 4.558l-.655 1.967 2.284-1.145c.62.122 1.262.19 1.919.19.179 0 .356-.01.532-.024-.11-.369-.17-.757-.17-1.156 0-2.72 2.495-4.924 5.57-4.924.175 0 .346.012.517.027C13.88 4.456 11.5 2 8.691 2zM6.197 6.704a.794.794 0 110-1.588.794.794 0 010 1.588zm4.988 0a.794.794 0 110-1.588.794.794 0 010 1.588zm10.815 5.148c0-2.47-2.464-4.475-5.5-4.475-3.036 0-5.5 2.005-5.5 4.475 0 2.47 2.464 4.475 5.5 4.475.586 0 1.15-.088 1.676-.25l1.758.897-.49-1.472c1.394-.919 2.556-2.329 2.556-3.65zm-7.326-.875a.662.662 0 110-1.323.662.662 0 010 1.323zm3.65 0a.662.662 0 110-1.323.662.662 0 010 1.323z"
+                  />
                 </svg>
-              </button>
-            </el-form>
+              </div>
+              <h3>扫码咨询</h3>
+              <p>添加微信 · 快速咨询</p>
+            </div>
+            <div class="qr-body">
+              <div class="qr-image-wrapper">
+                <img src="https://a0ai.marscode.cn/api/ide/v1/text_to_image?prompt=a+clean+QR+code+on+white+background%2C+high+contrast%2C+square+format&image_size=square" alt="微信二维码" class="qr-image" />
+              </div>
+            </div>
+            <div class="qr-footer">
+              <span>微信号：</span>
+              <span class="wechat-id">whhcch05941712</span>
+            </div>
           </div>
         </div>
       </div>
@@ -69,17 +60,6 @@
 </template>
 
 <script setup>
-import { reactive } from 'vue'
-import { ElMessage } from 'element-plus'
-
-const form = reactive({
-  name: '',
-  phone: '',
-  email: '',
-  subject: '',
-  message: '',
-})
-
 const contactList = [
   {
     label: '公司地址',
@@ -88,12 +68,12 @@ const contactList = [
   },
   {
     label: '联系电话',
-    value: '400-000-0000',
+    value: '15333914497',
     icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
   },
   {
     label: '电子邮箱',
-    value: 'contact@huili.com',
+    value: '329848356@qq.com',
     icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
   },
   {
@@ -102,15 +82,6 @@ const contactList = [
     icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
   },
 ]
-
-const handleSubmit = () => {
-  if (!form.name) {
-    ElMessage.warning('请填写您的姓名')
-    return
-  }
-  ElMessage.success('留言提交成功，我们会尽快与您联系！')
-  Object.assign(form, { name: '', phone: '', email: '', subject: '', message: '' })
-}
 </script>
 
 <style lang="scss" scoped>
@@ -285,22 +256,39 @@ const handleSubmit = () => {
   font-weight: 500;
 }
 
-.contact-form {
+.wechat-qr-card {
   background: #fff;
   border-radius: 20px;
   padding: 40px;
   border: 1px solid rgba(15, 31, 61, 0.05);
   box-shadow: 0 20px 50px rgba(15, 31, 61, 0.06);
+  display: flex;
+  flex-direction: column;
 }
 
-.form-header {
+.qr-header {
+  text-align: center;
   margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px dashed rgba(15, 31, 61, 0.08);
+
+  .wechat-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    background: rgba(7, 193, 96, 0.1);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
   h3 {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 600;
     color: #1a1a2e;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
   }
 
   p {
@@ -309,99 +297,61 @@ const handleSubmit = () => {
   }
 }
 
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.hlkj-form {
-  :deep(.el-form-item) {
-    margin-bottom: 20px;
-  }
-
-  :deep(.el-input__wrapper) {
-    background: #f8f9fc;
-    border: 1px solid transparent;
-    border-radius: 12px;
-    box-shadow: none;
-    padding: 4px 16px;
-    transition: all 0.3s ease;
-
-    &:hover {
-      border-color: rgba(15, 31, 61, 0.1);
-    }
-
-    &.is-focus {
-      border-color: #0f1f3d;
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(15, 31, 61, 0.06);
-    }
-  }
-
-  :deep(.el-textarea__inner) {
-    background: #f8f9fc;
-    border: 1px solid transparent;
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-family: inherit;
-    transition: all 0.3s ease;
-    resize: none;
-
-    &:focus {
-      border-color: #0f1f3d;
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(15, 31, 61, 0.06);
-    }
-  }
-
-  :deep(.el-input__inner) {
-    font-size: 14px;
-    color: #1a1a2e;
-
-    &::placeholder {
-      color: #a0a4b0;
-    }
-  }
-}
-
-.submit-btn {
-  width: 100%;
-  display: inline-flex;
+.qr-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 14px 32px;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  color: #fff;
-  background: linear-gradient(135deg, #0f1f3d 0%, #1a3a6e 100%);
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  margin-top: 8px;
+}
 
-  svg {
-    transition: transform 0.3s ease;
+.qr-image-wrapper {
+  width: 200px;
+  height: 200px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid rgba(15, 31, 61, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(15, 31, 61, 0.08);
+  margin-bottom: 20px;
+}
+
+.qr-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.qr-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(15, 31, 61, 0.04);
+  border-radius: 20px;
+  font-size: 12px;
+  color: #8c8c9a;
+
+  .tip-icon {
+    color: #e8c16d;
+    display: flex;
+    align-items: center;
   }
+}
 
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(15, 31, 61, 0.3);
+.qr-footer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(15, 31, 61, 0.08);
+  text-align: center;
+  font-size: 14px;
+  color: #8c8c9a;
 
-    svg {
-      transform: translateX(4px);
-    }
-  }
-
-  &:active {
-    transform: translateY(0);
+  .wechat-id {
+    color: #07c160;
+    font-weight: 600;
+    letter-spacing: 1px;
   }
 }
 </style>

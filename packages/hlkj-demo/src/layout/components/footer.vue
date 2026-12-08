@@ -19,10 +19,10 @@
             <el-icon><LocationFilled /></el-icon> 广东省惠州市
           </p>
           <p>
-            <el-icon><PhoneFilled /></el-icon> 请补充
+            <el-icon><PhoneFilled /></el-icon> 15333914497
           </p>
           <p>
-            <el-icon><Message /></el-icon> 请补充
+            <el-icon><Message /></el-icon> 329848356@qq.com
           </p>
         </div>
       </div>
@@ -30,7 +30,6 @@
     <div class="footer-bottom">
       <div class="footer-inner">
         <span>© {{ currentYear }} 惠州市汇力科技有限公司 版权所有</span>
-        <span class="footer-icp">粤ICP备XXXXXXXX号</span>
       </div>
     </div>
   </footer>
