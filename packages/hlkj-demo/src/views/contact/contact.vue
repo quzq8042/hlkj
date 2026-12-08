@@ -45,7 +45,7 @@
             </div>
             <div class="qr-body">
               <div class="qr-image-wrapper">
-                <img src="https://a0ai.marscode.cn/api/ide/v1/text_to_image?prompt=a+clean+QR+code+on+white+background%2C+high+contrast%2C+square+format&image_size=square" alt="微信二维码" class="qr-image" />
+                <img src="./img/qrcode.png" alt="微信二维码" class="qr-image" />
               </div>
             </div>
             <div class="qr-footer">
